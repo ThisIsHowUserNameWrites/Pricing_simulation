@@ -3,8 +3,10 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import yfinance as yf
 
+start="2010-01-01"
+end = "2025-12-31"
 ticker = "LVMHF"
-data = yf.download(ticker, start="2010-01-01", end="2025-01-01")
+data = yf.download(ticker, start=start, end=end)
 
 
 log_ret = np.log(data["Close"] / data["Close"].shift(1))
@@ -33,7 +35,7 @@ for t in range(steps):
 St = S[-1, :]
 mean = round(np.mean(St, axis=0),2)
 median = round(np.median(St, axis=0),2)
-print("Current price at 2024-12-31:", S0)
+print(f"Current price at {end}:", S0)
 print("Average price in one year:", round(St.mean(),2))
 print("Price rise possibility:", np.mean(St > S0))
 print("Mean: ", mean)
@@ -41,8 +43,8 @@ print("Median: ", median)
 
 #--------------------------plotting--------------------------
 plt.figure(figsize=(12,6))
-for i in range(N):
-    plt.plot(S[:, i], alpha=0.2, linewidth=2)
+for i in range(100):
+    plt.plot(S[:, i], alpha=1, linewidth=1)
 
 plt.xlabel('Trading Days')
 plt.ylabel('Stock Price (€)')
