@@ -42,16 +42,32 @@ print("Mean: ", mean)
 print("Median: ", median)
 
 #--------------------------plotting--------------------------
+# paths
 plt.figure(figsize=(12,6))
-for i in range(100):
+for i in range(N):
     plt.plot(S[:, i], alpha=1, linewidth=1)
+# upper_interval = np.zeros(N)
+# downer_interval = np.zeros(N)
+# # interval
+# t_grid = np.linspace(0, T, steps+1)  # timestep of steps+1 from 0 to 1 year
+#
+# # log-price mean and standard deviation
+# log_mean = np.log(S0) + (mu - 0.5 * sigma**2) * t_grid
+# log_std = sigma * np.sqrt(t_grid)
+#
+# # 95% interval = mean ± 1.96*std
+# upper_interval = np.exp(log_mean + 1.96 * log_std)
+# lower_interval = np.exp(log_mean - 1.96 * log_std)
+#
+# plt.plot(upper_interval, "k-", linewidth=3, label='95% Upper Interval')
+# plt.plot(lower_interval, "k-", linewidth=3, label='95% Lower Interval')
 
 plt.xlabel('Trading Days')
 plt.ylabel('Stock Price (€)')
 plt.title(f'{ticker} Monte Carlo Simulation - {N} Paths over {T} Year')
 plt.grid(True, alpha=0.3)
 plt.show()
-
+# distribution
 plt.figure(figsize=(10,5))
 plt.hist(St, bins=50, alpha=0.6, color='blue')
 
